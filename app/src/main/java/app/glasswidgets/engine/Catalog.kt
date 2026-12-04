@@ -46,6 +46,7 @@ data class WidgetCfg(
     val look: Look = Look(),
     val face: String? = null,     // clock
     val mode: String? = null,     // progress: day | month | year
+    val plate: String? = null,    // clock, round faces: circle | square
 ) {
     fun toJson(): String = JSONObject().apply {
         put("type", type.id)
@@ -54,6 +55,7 @@ data class WidgetCfg(
         look.alpha?.let { put("alpha", it.toDouble()) }
         face?.let { put("face", it) }
         mode?.let { put("mode", it) }
+        plate?.let { put("plate", it) }
     }.toString()
 
     companion object {
@@ -70,6 +72,7 @@ data class WidgetCfg(
                     ),
                     face = o.optString("face").ifEmpty { null },
                     mode = o.optString("mode").ifEmpty { null },
+                    plate = o.optString("plate").ifEmpty { null },
                 )
             } catch (e: Exception) {
                 WidgetCfg(fallback)

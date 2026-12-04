@@ -151,6 +151,14 @@ private fun Tuner(type: WType, initial: WidgetCfg, wDp: Float, hDp: Float, onDon
                         }
                     }
                 }
+                // style: plate of the round clock faces
+                if (type == WType.CLOCK && (cfg.face ?: "analog") in ROUND_FACES) Tile {
+                    Label(I18n.t("Форма", "Shape"))
+                    Connected(listOf(
+                        Triple("circle", I18n.t("Круг", "Circle"), "circle"),
+                        Triple("square", I18n.t("Квадрат", "Square"), "square"),
+                    ), cfg.plate ?: "circle") { cfg = cfg.copy(plate = it) }
+                }
                 // style: period of "Day & year"
                 if (type == WType.PROGRESS) Tile {
                     Label(I18n.t("Период", "Period"))
@@ -214,6 +222,9 @@ private fun Tuner(type: WType, initial: WidgetCfg, wDp: Float, hDp: Float, onDon
         }
     }
 }
+
+/** Clock faces that sit on a round plate (which can be made square). */
+private val ROUND_FACES = setOf("orbit", "planets")
 
 @Composable
 private fun Label(text: String) =

@@ -25,7 +25,8 @@ import kotlin.math.sin
 /**
  * WClock.qml + AodClock.qml and its faces: the AOD clock faces as a desktop widget.
  * Plates: "Analog" and "Shapes" carry their own shaped surfaces; "Orbit" and "Planets" sit on a
- * circle; the rest on a rounded plate sized to the face. Everything fits the widget whole.
+ * circle or, by choice, a rounded square as wide as the widget allows (it pairs with the square
+ * "Day & year"); the rest on a rounded plate sized to the face. Everything fits the widget whole.
  */
 object ClockPainter : Painter {
     private const val K = 0.5f
@@ -67,8 +68,13 @@ object ClockPainter : Painter {
             val fh = ih * scale + if (round) 18f else 32f
             val pw = if (round) min(s.W, max(fw, fh)) else min(s.W, fw)
             val ph = if (round) pw else min(s.H, fh)
-            val r = RectF((s.W - pw) / 2, (s.H - ph) / 2, (s.W + pw) / 2, (s.H + ph) / 2)
-            s.surface(r, ws, shape = if (round) "circle" else "rect", radius = min(40f, ph / 2))
+            if (round && s.cfg.plate == "square") {
+                val side = min(s.W, s.H)
+                s.surface(RectF((s.W - side) / 2, (s.H - side) / 2, (s.W + side) / 2, (s.H + side) / 2), ws, radius = 40f)
+            } else {
+                val r = RectF((s.W - pw) / 2, (s.H - ph) / 2, (s.W + pw) / 2, (s.H + ph) / 2)
+                s.surface(r, ws, shape = if (round) "circle" else "rect", radius = min(40f, ph / 2))
+            }
         }
 
         val c = s.c

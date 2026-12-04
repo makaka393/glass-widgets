@@ -1,5 +1,6 @@
 package app.glasswidgets.engine.painters
 
+import android.graphics.RectF
 import app.glasswidgets.engine.Col
 import app.glasswidgets.engine.Draw
 import app.glasswidgets.engine.I18n
@@ -8,11 +9,13 @@ import app.glasswidgets.engine.Scene
 import java.util.Calendar
 import kotlin.math.ceil
 import kotlin.math.floor
+import kotlin.math.max
 import kotlin.math.min
 
 /**
  * WProgress.qml — the day, month or year as dots: past in the theme colour, today (or this
- * hour) glowing, ahead faint. A tap switches the period.
+ * hour) glowing, ahead faint. A tap switches the period. In a near-square cell the plate stays
+ * square (centred), so a phone's slightly tall 2×2 doesn't stretch it.
  */
 object ProgressPainter : Painter {
     val MODES = listOf("year", "month", "day")
@@ -35,22 +38,27 @@ object ProgressPainter : Painter {
         val remain = if (mode == "day") "${24 - current}" + I18n.t(" ч осталось", "h left")
                      else "${total - current}" + I18n.t(" дн. осталось", " days left")
 
-        val ws = s.ink()
-        s.surface(s.full, ws, radius = 40f)
+        // the plate: square when the cell is almost square, else the whole cell
+        val side = min(s.W, s.H)
+        val box = if (max(s.W, s.H) / side < 1.4f)
+            RectF((s.W - side) / 2, (s.H - side) / 2, (s.W + side) / 2, (s.H + side) / 2)
+        else s.full
+        val ws = s.ink(box)
+        s.surface(box, ws, radius = 40f)
 
         // head
-        val headCy = 16f + 13f
-        s.d.text(s.c, title, 20f, headCy, 15f, 750, ws.fg)
-        s.d.text(s.c, "${floor(pct * 100).toInt()}%", s.W - 20f, headCy, 15f, 750, ws.accent, Draw.Align.RIGHT)
+        val headCy = box.top + 16f + 13f
+        s.d.text(s.c, title, box.left + 20f, headCy, 15f, 750, ws.fg)
+        s.d.text(s.c, "${floor(pct * 100).toInt()}%", box.right - 20f, headCy, 15f, 750, ws.accent, Draw.Align.RIGHT)
 
-        val footH = if (s.H >= 200) 20f else 0f
-        if (footH > 0) s.d.text(s.c, remain, 20f, s.H - 12f - footH / 2, 12f, 600, ws.fgDim)
+        val footH = if (box.height() >= 200) 20f else 0f
+        if (footH > 0) s.d.text(s.c, remain, box.left + 20f, box.bottom - 12f - footH / 2, 12f, 600, ws.fgDim)
 
         // field: as many columns as make the dots biggest
-        val fl = 18f
-        val ft = 16f + 26f + 10f
-        val fr = s.W - 18f
-        val fb = s.H - 12f - footH - 6f
+        val fl = box.left + 18f
+        val ft = box.top + 16f + 26f + 10f
+        val fr = box.right - 18f
+        val fb = box.bottom - 12f - footH - 6f
         val fw = fr - fl
         val fh = fb - ft
         var bestC = 1; var bestR = total; var bestP = 0f
