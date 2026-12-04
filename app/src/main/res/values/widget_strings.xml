@@ -14,4 +14,8 @@
   <string name="w_forecast_desc">Temperature curve and the week</string>
   <string name="w_sun">Sun</string>
   <string name="w_sun_desc">The day arc, sunrise and sunset</string>
+  <string name="w_battery">Battery</string>
+  <string name="w_battery_desc">Charge as a wavy ring, bolt while charging</string>
+  <string name="w_search">Search</string>
+  <string name="w_search_desc">The search pill, mic included</string>
 </resources>

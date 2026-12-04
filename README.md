@@ -15,6 +15,10 @@ your wallpaper (Material You) and a frosted-glass background like One UI.
 | **Weather** | now, hourly, daily (open-meteo.com) | row → square → hourly → hourly + daily |
 | **Forecast** | smooth temperature curve | three rows add the week |
 | **Sun** | the day's arc, sunrise and sunset (computed on the phone) | one row → arc |
+| **Battery** | charge as a wavy M3 ring, a bolt while charging, red when low | wide → pill bar with a label |
+| **Search** | the Pixel search pill with a mic; opens Google search | stays a centred pill |
+
+The app icon is adaptive with a monochrome layer, so it follows Pixel's themed icons.
 
 ## Look
 

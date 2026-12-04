@@ -13,4 +13,8 @@
   <string name="w_forecast_desc">Кривая температуры и неделя</string>
   <string name="w_sun">Солнце</string>
   <string name="w_sun_desc">Дуга дня, восход и закат</string>
+  <string name="w_battery">Батарея</string>
+  <string name="w_battery_desc">Заряд волнистым кольцом, молния при зарядке</string>
+  <string name="w_search">Поиск</string>
+  <string name="w_search_desc">Строка поиска с микрофоном</string>
 </resources>

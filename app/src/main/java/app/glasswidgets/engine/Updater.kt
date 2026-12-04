@@ -51,6 +51,8 @@ class ProgressWidget : GlassProvider(WType.PROGRESS)
 class WeatherWidget : GlassProvider(WType.WEATHER)
 class ForecastWidget : GlassProvider(WType.FORECAST)
 class SunWidget : GlassProvider(WType.SUN)
+class BatteryWidget : GlassProvider(WType.BATTERY)
+class SearchWidget : GlassProvider(WType.SEARCH)
 
 val WType.provider: Class<out AppWidgetProvider>
     get() = when (this) {
@@ -61,6 +63,8 @@ val WType.provider: Class<out AppWidgetProvider>
         WType.WEATHER -> WeatherWidget::class.java
         WType.FORECAST -> ForecastWidget::class.java
         WType.SUN -> SunWidget::class.java
+        WType.BATTERY -> BatteryWidget::class.java
+        WType.SEARCH -> SearchWidget::class.java
     }
 
 // ── Updating ─────────────────────────────────────────────────────────────────

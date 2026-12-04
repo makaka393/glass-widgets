@@ -38,6 +38,13 @@ class TapActivity : Activity() {
                 WidgetStore.put(this, id, cfg.copy(mode = next))
             }
             WType.WEATHER, WType.FORECAST, WType.SUN -> refreshWeather()
+            WType.BATTERY -> open(Intent(Intent.ACTION_POWER_USAGE_SUMMARY))
+            WType.SEARCH -> {
+                // Google — его строка поиска, иначе любой поиск в вебе
+                val g = Intent("android.search.action.GLOBAL_SEARCH").setPackage("com.google.android.googlequicksearchbox")
+                if (g.resolveActivity(packageManager) != null) open(g)
+                else open(Intent(Intent.ACTION_WEB_SEARCH))
+            }
             null -> {}
         }
         Updater.all(applicationContext)

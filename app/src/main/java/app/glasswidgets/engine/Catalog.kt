@@ -20,7 +20,9 @@ enum class WType(
     PROGRESS("progress", "День и год", "Day & year", "data_usage", "primary", "blur", 2, 2),
     WEATHER("weather", "Погода", "Weather", "partly_cloudy_day", "secondary", "blur", 2, 2, weather = true),
     FORECAST("forecast", "Прогноз", "Forecast", "show_chart", "tertiary", "blur", 4, 2, weather = true),
-    SUN("sun", "Солнце", "Sun", "wb_twilight", "tertiary", "blur", 2, 2);
+    SUN("sun", "Солнце", "Sun", "wb_twilight", "tertiary", "blur", 2, 2),
+    BATTERY("battery", "Батарея", "Battery", "battery_full", "primary", "blur", 2, 2),
+    SEARCH("search", "Поиск", "Search", "search", "neutral", "blur", 4, 1);
 
     val label get() = I18n.t(ru, en)
 

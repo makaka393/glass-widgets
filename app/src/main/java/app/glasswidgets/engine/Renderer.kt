@@ -15,6 +15,8 @@ import app.glasswidgets.engine.painters.GlancePainter
 import app.glasswidgets.engine.painters.ProgressPainter
 import app.glasswidgets.engine.painters.SunPainter
 import app.glasswidgets.engine.painters.WeatherPainter
+import app.glasswidgets.engine.painters.BatteryPainter
+import app.glasswidgets.engine.painters.SearchPainter
 import java.util.Calendar
 import kotlin.math.min
 import kotlin.math.sqrt
@@ -93,6 +95,8 @@ object Renderer {
         WType.WEATHER -> WeatherPainter
         WType.FORECAST -> ForecastPainter
         WType.SUN -> SunPainter
+        WType.BATTERY -> BatteryPainter
+        WType.SEARCH -> SearchPainter
     }
 
     /**
