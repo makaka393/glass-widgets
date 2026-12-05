@@ -8,14 +8,11 @@
     android:gravity="center"
     android:orientation="vertical"
     android:padding="12dp">
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/material_symbols_rounded"
-        android:fontFeatureSettings="liga"
-        android:text="data_usage"
-        android:textColor="#FFEADDFF"
-        android:textSize="40sp" />
+    <!-- значок — вектором: шрифт значков в списке виджетов чужого лаунчера не загружается (виден текст «data_usage») -->
+    <ImageView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:src="@drawable/ic_preview_data_usage" />
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

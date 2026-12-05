@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material Symbols Rounded «show_chart» (Apache-2.0), контуром: шрифт в чужом лаунчере не грузится, вектор — везде -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="40dp" android:height="40dp"
+    android:viewportWidth="960" android:viewportHeight="960">
+    <path android:fillColor="#FFEADDFF" android:pathData="M110 650 323 437Q346 414 380.0 414.0Q414 414 437 437L540 540Q540 540 540.0 540.0Q540 540 540 540L796 251Q807 238 824.5 238.0Q842 238 854 250Q865 261 865.5 276.5Q866 292 855 304L596 596Q573 622 539.0 623.5Q505 625 480 600L380 500Q380 500 380.0 500.0Q380 500 380 500L170 710Q157 723 140.0 723.0Q123 723 110.0 710.0Q97 697 97.0 680.0Q97 663 110 650Z" />
+</vector>
